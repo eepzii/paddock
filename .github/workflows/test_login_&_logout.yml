@@ -1,4 +1,4 @@
-name: Test Login And Logout
+name: Test Login & Logout
 
 on:
   schedule:
