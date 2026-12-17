@@ -11,6 +11,7 @@ const (
 // endpoints
 const (
 	HOMEPAGE_URL = "https://www.formula1.com/"
+	CONSENT_URL  = "https://www.formula1.com*"
 	LOGIN_URL    = "https://account.formula1.com/#/en/login?redirect=https%3A%2F%2Fwww.formula1.com%2Fen&lead_source=web_f1core"
 	LOGOUT_URL   = "https://account.formula1.com/#/en/logout?redirect=https%3A%2F%2Fwww.formula1.com%2Fen"
 

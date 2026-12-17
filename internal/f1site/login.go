@@ -15,6 +15,7 @@ func Login(email, password string) (func(page *rod.Page) error, <-chan PageResul
 		defer close(loginResult)
 
 		var wg = sync.WaitGroup{}
+		var once = sync.Once{}
 		var wgDoneChan = make(chan struct{})
 		wg.Add(3)
 
@@ -31,7 +32,7 @@ func Login(email, password string) (func(page *rod.Page) error, <-chan PageResul
 		router := page.HijackRequests()
 		router.MustAdd(REJECT_ALL_URL, handleRejectAll(&wg))
 		router.MustAdd(GDPR_URL, handleGDPR(&wg))
-		router.MustAdd(HOMEPAGE_URL, handleConsentCookies(&wg))
+		router.MustAdd(CONSENT_URL, handleConsentCookies(&wg, &once))
 		customHTMLFunc, customHTMLErr := handleCustomHTML()
 		router.MustAdd(CUSTOM_HTML_URL, customHTMLFunc)
 		tokenFunc, tokenChan := handleToken()

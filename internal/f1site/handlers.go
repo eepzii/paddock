@@ -72,7 +72,7 @@ func handleGDPR(wg *sync.WaitGroup) func(ctx *rod.Hijack) {
 	}
 }
 
-func handleConsentCookies(wg *sync.WaitGroup) func(ctx *rod.Hijack) {
+func handleConsentCookies(wg *sync.WaitGroup, once *sync.Once) func(ctx *rod.Hijack) {
 	return func(ctx *rod.Hijack) {
 		var consentUUID, consentDate bool
 		cookieHeader := ctx.Request.Header("Cookie")
@@ -86,7 +86,7 @@ func handleConsentCookies(wg *sync.WaitGroup) func(ctx *rod.Hijack) {
 			}
 		}
 		if consentUUID && consentDate {
-			wg.Done()
+			once.Do(wg.Done)
 		}
 		ctx.ContinueRequest(&proto.FetchContinueRequest{})
 	}
