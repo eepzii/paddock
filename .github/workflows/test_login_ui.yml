@@ -2,13 +2,12 @@ name: Test Login UI Elements
 
 on:
   schedule:
-    - cron: "0 8 * * 2"
+    - cron: "0 2 * * 2"
   workflow_dispatch:
 
 jobs:
   check-selectors:
     strategy:
-      max-parallel: 1
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]

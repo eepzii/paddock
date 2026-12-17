@@ -2,7 +2,7 @@ name: Test Login And Logout
 
 on:
   schedule:
-    - cron: "0 8 * * 6"
+    - cron: "0 2 * * 6"
   workflow_dispatch:
 
 jobs:
